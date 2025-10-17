@@ -359,6 +359,7 @@ R2: asset.region in {EU, CH} implies require(proof.KYB)
 R3: rolling_sum(amount, 30d) <= investor.quota(30d)
 R4: not(to in {Mixers, SanctionedExchanges})
 EVAL: allow if R1 & R2 & R3 & R4 else deny(reason)
+````
 
 # 7. Proof Hub & Attestation Bridge
 
@@ -403,8 +404,6 @@ PCD.kind = VAL | CUSTODY | OTHER
 public_signals = { asOf, mu, ci, coverage, style_score, path_hash }
 ````
 
----
-
 # 8. Privacy & Keys (ZK‑KYC, AA, MPC)
 
 The core tension for RWA is: compliance demands audit trails while privacy requires minimal disclosure. Sikka addresses this by proving compliance with zero‑knowledge instead of exposing PII, combining Account Abstraction (AA) and threshold cryptography (MPC/DKG) for enterprise operability and key safety, and enabling Selective Audit for regulator/court collaboration.
@@ -441,8 +440,6 @@ Key tiering (master/session/bot), credential rotation, minimal disclosure, polic
 
 **Summary:** Privacy is preserved with ZK‑KYC/KYB + AA + MPC/DKG + Selective Audit, ensuring PII never goes on‑chain while regulators retain verifiable access.
 
----
-
 # 9. Tokenomics & Risk Engineering
 
 The economic system prioritizes security & compliance. It aligns incentives for Validators, Attesters/Oracles, Originators, Market Makers/Custodians, and Investors. Core principles: policy first, parameters second; evidence first, replayable verification.
@@ -476,8 +473,6 @@ Confirmed selective censorship incurs slashing. Any bypass of SikkaPolicyVM is r
 Sources: fees, slashing, rollback remainders, auction premiums. Uses: audits, bounties, data‑source grants, SDK/tools, ecosystem funds. Treasury access requires evidence‑backed proposals.
 
 **Summary:** Compliance costs are internalized and negligence is quantified; replayable evidence tightly couples incentives/penalties with system safety.
-
----
 
 # 10. Interoperability / Light‑Client Bridges
 
@@ -564,18 +559,17 @@ AI contributes advisory context to cross-domain messages but never decides state
 ### ART (Fine Art)
 
 * **oSignals:** `{ "style_score": float, "period": "Baroque|...", "prov_root": "0x...", "sampling": "macro|micro|xrf" }`
-* **oConstraints:** `style_score>=0 & style_score<=1`, provenance DAG must include last transfer node
-* **oPCD kinds:** PROV-PCD, VAL-PCD, CUSTODY-PCD
+* **Constraints:** `style_score>=0 & style_score<=1`, provenance DAG must include last transfer node
+* **PCD kinds:** PROV-PCD, VAL-PCD, CUSTODY-PCD
 
 ### RARE (Rare Goods)
 
-* **oSignals:** `{ "serial": "...", "nfc": "0x...", "anti_cf": true, "coverage": float }`
-* **oConstraints:** serial uniqueness across domains, nfc anti-replay, coverage>=0.95
-* **oPCD kinds:** ANTI-COUNTERFEIT-PCD, CUSTODY-PCD
+* **Signals:** `{ "serial": "...", "nfc": "0x...", "anti_cf": true, "coverage": float }`
+* **Constraints:** serial uniqueness across domains, nfc anti-replay, coverage>=0.95
+* **PCD kinds:** ANTI-COUNTERFEIT-PCD, CUSTODY-PCD
 
-## Validation Pipeline (Destination Chain)
+# Validation Pipeline (Destination Chain)
 
-```mermaid
 flowchart LR
   A[recv(msg)] --> B[LightClient.verify]
   B --> C[Policy.verify(policyHash, proofRef, public_signals)]
@@ -583,19 +577,17 @@ flowchart LR
   D -->|ok| E[Apply payload]
   C -->|deny| X[Reject + Event]
   D -->|fail| X
-```
 
-**Failure Semantics:** if domain checks fail but LC & Policy pass, channel enters `; only redemption or corrective messages are allowed until a new proofRef arrives`.
-
-```
+**Failure Semantics:**
+If domain checks fail but LC & Policy pass, channel enters *redemption-only or corrective mode* until a new `proofRef` arrives.
 
 # 10.10 Dev APIs & Examples
 
-Provide developers with SDK primitives for safe bridging, back-pressure, and replay:
+Provide developers with SDK primitives for safe bridging, back-pressure, and replay.
 
-### Source SDK
+## Source SDK
 
-```ts
+```typescript
 // types.d.ts
 export type BridgeMsg = {
   src: number;
@@ -612,16 +604,16 @@ export type BridgeMsg = {
 export async function send(msg: BridgeMsg): Promise<string /* msgId */> {
   await preflightPolicy(msg.policyHash, msg.publicSignals, msg.proofRef);
   const msgId = await Contracts.Bridge.send(msg);
-  await Metrics.emit("MsgSent", {msgId, dst: msg.dst});
+  await Metrics.emit("MsgSent", { msgId, dst: msg.dst });
   return msgId;
 }
-````
+```
 
-### Ack/Retry Pattern
+## Ack/Retry Pattern
 
-```ts
-export async function waitSettled(msgId: string, ms=5000, max=60) {
-  for (let i=0;i<max;i++) {
+```typescript
+export async function waitSettled(msgId: string, ms = 5000, max = 60) {
+  for (let i = 0; i < max; i++) {
     const s = await Contracts.Bridge.status(msgId);
     if (s === 'Settled') return true;
     if (s === 'RolledBack') throw new Error('rolled back');
@@ -631,7 +623,7 @@ export async function waitSettled(msgId: string, ms=5000, max=60) {
 }
 ```
 
-### Foundry Test Skeleton
+## Foundry Test Skeleton
 
 ```solidity
 contract BridgeTest is Test {
@@ -643,10 +635,15 @@ contract BridgeTest is Test {
 }
 ```
 
-* Security Hooks: SDK enforces nonce monotonicity, timeout windows, and domain allow-lists. Payloads must be idempotent.
-* Back-Pressure: If `dst_policy_denyrate` rises, SDK rate-limits sends and prompts re-evaluation of `policyHash`/signals.
+## Security Hooks
 
----
+* SDK enforces nonce monotonicity, timeout windows, and domain allow-lists.
+* Payloads must be idempotent.
+
+## Back-Pressure
+
+* If `dst_policy_denyrate` rises, SDK rate-limits sends and prompts re-evaluation of `policyHash` / `publicSignals`.
+
 
 # 10.11 AI Aids: Congestion & Censorship Evidence
 
@@ -676,8 +673,6 @@ def route_score(feats):
 
 * On-chain Correlation: bridge contracts accept alerts as evidence only; governance may launch an investigation. No alert can alter state without passing Policy/Proof checks.
 * Human-in-the-loop: security ops review samples, reproduce with `sikka-cli bridge replay`, and file a formal evidence submission if corroborated.
-
----
 
 # 10.12 Settlement Consistency & Cashflows
 
@@ -720,7 +715,6 @@ function settle(bytes calldata payload, bytes32 proofRef) external {
 
 Result: Cashflow semantics remain consistent across chains, auditable via receipts and replay tooling.
 
----
 
 # 10.13 Observability & SRE
 
@@ -768,7 +762,6 @@ Fetches message logs, associated policy proofs, and reconciliation data for vali
 
 **Summary:** Cross‑domain flows keep ownership + provenance + valuation semantics intact, using LC + policy‑carry + one-shot verification.
 
----
 
 # 11. Security Engineering (Secure SDLC / Formal × Fuzz)
 
@@ -891,7 +884,6 @@ YAML schema mirrors CN version; includes inputs/datasets/commits/params, metrics
 
 **Summary:** Security is evidence-driven and replay-verifiable, aligning preventive/detective/corrective controls with provable artifacts.
 
----
 
 # 12. Legal Interface
 
