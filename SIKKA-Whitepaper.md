@@ -225,29 +225,6 @@ interface ISikkaPolicy {
 }
 ````
 
-# 4. Execution VM / Multi‑Runtime
-
-## 4.1 Runtime Stack
-
-EVM primary; optional WASM for heavy batch verify/TEE IO; boundary is immutable inputs + short outputs; large payloads via commitments.
-
-## 4.2 Precompiles & Addresses
-
-```solidity
-library SikkaPrecompile {
-  address constant POLICY = 0x0000000000000000000000000000000000001001;
-  address constant ZK     = 0x0000000000000000000000000000000000001002;
-  address constant BLS    = 0x0000000000000000000000000000000000001003;
-  address constant PCD    = 0x0000000000000000000000000000000000001004;
-  address constant TEE    = 0x0000000000000000000000000000000000001005;
-}
-
-interface ISikkaPolicy {
-  function verify(bytes calldata policy, bytes calldata proof, bytes calldata publicSignals)
-    external view returns (bool ok, bytes32 policyHash, uint256 reasonId);
-}
-````
-
 Use `staticcall` for determinism.
 
 ## 4.3 Minimal Public Signals
