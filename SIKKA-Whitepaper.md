@@ -140,7 +140,7 @@ bytes memory agg = SikkaPrecompileBLS.aggregate(sigs, aggPk, msg);
 
 Examples and minimal code for LRE/ART/RARE with minimal public signals; AI advisory only.
 
-### Luxury Real Estate — imagery/floorplan fused valuation (illustrative)
+### # Luxury Real Estate — imagery/floorplan fused valuation (illustrative)
 
 ```python
 imgs = load_images([fasade, aerial, floorplan])
@@ -150,7 +150,7 @@ pcd = make_pcd(kind="VAL", public={"asOf": ts, "mu": price_mu, "ci": price_ci})
 submit_proof(pcd)
 ```
 
-### Fine Art — multimodal style/provenance fusion (illustrative)
+### # Fine Art — multimodal style/provenance fusion (illustrative)
 
 ```python
 score = art_model.predict({"macro": photo, "micro": raking, "spectrum": xrf})
@@ -159,7 +159,7 @@ weight = calibrate(score, prov.completeness)
 pcd = attester.sign({"kind": "VAL", "style": style, "score": score})
 ```
 
-### Rare Goods — serial/NFC dedup + market price anomaly (illustrative)
+### # Rare Goods — serial/NFC dedup + market price anomaly (illustrative)
 
 ```python
 seen = dedup_by_serial(photo, serial, nfc)
