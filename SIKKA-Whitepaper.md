@@ -224,6 +224,7 @@ interface ISikkaPolicy {
   function verify(bytes calldata policy, bytes calldata proof, bytes calldata publicSignals)
     external view returns (bool ok, bytes32 policyHash, uint256 reasonId);
 }
+````
 
 # 4. Execution VM / Multi‑Runtime
 
@@ -246,7 +247,7 @@ interface ISikkaPolicy {
   function verify(bytes calldata policy, bytes calldata proof, bytes calldata publicSignals)
     external view returns (bool ok, bytes32 policyHash, uint256 reasonId);
 }
-```
+````
 
 Use `staticcall` for determinism.
 
