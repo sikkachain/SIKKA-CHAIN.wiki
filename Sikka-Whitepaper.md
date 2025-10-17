@@ -41,16 +41,20 @@ Minimal disclosure by default; one‑time authorized audits, fully logged.
 **Design mantra:** composable compliance, auditable externalities, enterprise‑grade operability.
 
 ## 2.1 Layering & Responsibilities
-**L0 Identity & Keys. **
+**L0 Identity & Keys.**
 W3C DID/VC, DKG/MPC, audit‑key escrow; capability‑bound signatures & session keys.
-**L1 Consensus & Settlement. **
+
+**L1 Consensus & Settlement.**
 BFT‑PoS (HotStuff/Tendermint‑like) + BLS; finality < 2s; VRF proposers; slashable evidence.
+
 **L1.5 Compliance Plane.** 
 SikkaPolicyVM + SikkaPrecompilePolicy enforce SPDL at PreCheck and Re‑verify; produce ALLOW|DENY, reasonId, policyHash, proofRef.
-**L2 Execution. **
+
+**L2 Execution.**
 EVM primary; optional WASM partition for heavy verify & TEE IO; unified precompiles.
 DA Layer. Pluggable Celestia/Eigen‑like via DACommitment.
-**Core Services. **
+
+**Core Services.**
 SikkaAssetRegistry, SikkaProofHub, SikkaSettlementEngine, SikkaAttestationBridge, SikkaOracleSet.
 
 ## 2.2 End‑to‑End Paths
