@@ -1,7 +1,7 @@
 **目标**：以工程与密码学视角，完整阐述一条面向 RWA（Real-World Assets）的高可信、公有链的系统设计与代码实现路线，突出可验证合规、原像安全与可组合性。
 
 
-## 0. 摘要（Abstract）
+# 0. 摘要（Abstract）
 
 Sikka[^sikka] 面向企业与机构的 RWA（Real‑World Assets）上链需求，核心做法是把监管与业务规则写成机器可读的策略（SPDL），并以零知识/可携证明（ZK/PCD）与预编译（Policy/ZK/BLS/TEE）在 mempool 预筛与执行期复核两层保证一致性与可回放性；任何状态变更都附“证据包”（proofRef + 公开信号），便于审计与重演。  
 
@@ -68,7 +68,7 @@ require(ok && reason==0, "POLICY_DENY");
 * **Human‑in‑the‑Loop｜人机共创**：AI 起草、专家定锚、链上固化；AI 永远是“增益”，不是“裁决者”。
 
 
-## 1. 设计原则（Design Tenets）
+# 1. 设计原则（Design Tenets）
 
 * **可验证合规（Verifiable Compliance）**：把规则写成策略，落到电路与字节码里。能过就放行，过不了会给出明确原因码与可操作建议。
 * **最小外部信任根（Min‑Trust Anchors）**：少依赖“谁说了算”，多依赖“拿得出手、机器能验的凭证”。外部机构统一叫 Attester，产出的都是 PCD，出了问题就有质押与证书撤销机制。
@@ -77,11 +77,11 @@ require(ok && reason==0, "POLICY_DENY");
 * **隐私与选择性审计（Privacy w/ Selective Audit）**：日常只暴露最小必要信息。监管要查，走程序化工单与一次性授权，所有动作都留痕。
 
 
-## 2. 系统总览（System Overview / Architecture Overview）
+# 2. 系统总览（System Overview / Architecture Overview）
 
 **Design mantra**：Composable compliance, auditable externalities, and enterprise‑grade operability — 为 Sikka[^sikka] 的 RWA 堆栈奠基。
 
-### 2.1 分层与职责（Layering & Responsibilities）
+## 2.1 分层与职责（Layering & Responsibilities）
 
 **L0 Identity & Keys｜身份与密钥**
 
@@ -123,14 +123,14 @@ require(ok && reason==0, "POLICY_DENY");
 * SikkaOracleSet（多源估值/FX/Index，t/n BLS 聚合）
 
 
-### 2.2 端到端路径（End‑to‑End Paths）
+## 2.2 端到端路径（End‑to‑End Paths）
 
 * **发行（Onboarding）**：Issuer 注册资产 → 提交 Attester PCD → ProofHub 验证 → 资产进入 Live
 * **交易（Transfer）**：客户端附 proofRef → 节点 PreCheck → 执行期复核 → ProofReceipt 产出
 * **赎回/违约（Redemption/Default）**：SettlementEngine 自动排程，链下处置以可验证日志串联回链
 
 
-### 2.3 P2P 与 Mempool（网络与交易生命周期）
+## 2.3 P2P 与 Mempool（网络与交易生命周期）
 
 * Gossip：合规标签优先传播
 * Mempool：tx_queue + proof_queue + pcd_cache
@@ -138,7 +138,7 @@ require(ok && reason==0, "POLICY_DENY");
 * 可观测性：traceID 贯穿全链路
 
 
-### 2.4 预编译与系统调用（EVM Syscalls）
+## 2.4 预编译与系统调用（EVM Syscalls）
 
 ```solidity
 (bool ok, bytes32 policyHash, uint reasonId) = SikkaPrecompilePolicy.verify(policyBlob, proofBlob);
@@ -150,14 +150,14 @@ bytes memory agg = SikkaPrecompileBLS.aggregate(sigs, aggPk, msg);
 * 纯函数、无外部状态写入、可回放、可测量延迟
 
 
-### 2.5 Observability & SLO
+## 2.5 Observability & SLO
 
 * **SLO**：finality < 2s；ZK 批量验证 < 2ms/tx（N=128）；BLS 验证 < 1ms
 * **Metrics**：policy_eval_latency, zk_verify_latency, proof_cache_hit, pcd_source_entropy, censorship_reports
 * **Tracing**：span{mempool.precheck, exec.verify, da.publish, receipt.emit}
 
 
-### 2.6 Repo Morphology（仓库形态）
+## 2.6 Repo Morphology（仓库形态）
 
 ```
 /sikka-chain
@@ -178,14 +178,14 @@ bytes memory agg = SikkaPrecompileBLS.aggregate(sigs, aggPk, msg);
 ```
 
 
-### 2.7 Compliance‑First UX（合规优先的开发体验）
+## 2.7 Compliance‑First UX（合规优先的开发体验）
 
 * SDK 自动注入 policyBlob 与 proofRef
 * 错误可解释：reasonId → ruleId → message(locale)
 * 本地一键私链（devnet）内置 SPDL 调试器
 
 
-### 2.8 AI×RWA 行业场景
+## 2.8 AI×RWA 行业场景
 
 **豪华地产（Luxury Real Estate）**
 
