@@ -355,7 +355,7 @@ KPIs: bridge_rtt, lc_verify_latency, policy_eval_latency, settlement_finality, r
 
 ## 10.9 AI × RWA: Cross-domain Semantics
 AI contributes advisory context to cross-domain messages but never decides state. Each vertical carries a domain-specific PCD-bounded signal set with strict schemas, versioning, and expiry (asOf/ttl).
-Common Envelope
+* Common Envelope
  {
   "v": 2,
   "domain": "LRE|ART|RARE",
@@ -367,12 +367,12 @@ AI contributes advisory context to cross-domain messages but never decides state
   "ttl": 86400
 }
 
-*** LRE (Luxury Real Estate)**
+* **LRE (Luxury Real Estate)**
 * Signals: { "mu": float, "ci": float, "method": "HEDONIC|DCF|COMPS", "coverage": float }
 * Constraints: 0<ci<=0.5, coverage>=0.9, asOf + ttl > now.
 * PCD kinds: VAL-PCD, CUSTODY-PCD (escrow/custodian proofs), INS-PCD (insurance coverage).
 
-*** ART (Fine Art)**
+* **ART (Fine Art)**
 * Signals: { "style_score": float, "period": "Baroque|...", "prov_root": "0x...", "sampling": "macro|micro|xrf" }
 * Constraints: style_score>=0 & style_score<=1, provenance DAG must include last transfer node.
 * PCD kinds: PROV-PCD, VAL-PCD, CUSTODY-PCD.
@@ -459,7 +459,7 @@ AI provides advisory scoring for path selection, congestion anticipation, and ce
 ## 10.12 Settlement Consistency & Cashflows
 Destination settlement must conserve cashflows and reflect the same priority waterfall as the source domain, subject to Φ (domain mapping) being equally or more restrictive.
 
-*** Deterministic Waterfall**
+* **Deterministic Waterfall**
  Inputs: NAV, LTV, coverages, tranches[T_i:{priority, outstanding, rate}]
 For i from highest to lowest priority:
   pay_i = min(available_cash, outstanding_i * rate_i)
@@ -492,14 +492,14 @@ Emit CashflowApplied(tranche_i, pay_i)
 ## 10.13 Observability & SRE Observability & SRE
 Observability for bridge and settlement layers includes structured telemetry and full replayable traces. The following elements have been added to enrich Section 10:
 
-*** Metrics Definition:**
+* **Metrics Definition:**
 * bridge_rtt_ms: average and percentile latency between source and destination confirmation.
 * dst_policy_denyrate: ratio of policy-denied messages on destination chain.
 * lc_desync: number of detected light-client desynchronizations per epoch.
 * frozen_duration: average time assets remain frozen during verification mismatch.
 * redeem_success_rate: ratio of successful redemptions versus total attempts.
 
-*** SLA Targets:**
+* **SLA Targets:**
 * Bridge finality ≤ 3s for same-consensus domains, ≤ 5s for cross-consensus domains.
 * Policy verification rate ≥ 99.95% pass for valid proofs.
 * LC consistency check must not lag more than one epoch.
@@ -508,15 +508,15 @@ Observability for bridge and settlement layers includes structured telemetry and
 * MsgSent, MsgSettled, MsgRolledBack, PolicyMismatch, LCDesync, AuditReplayStart, AuditReplayComplete.
 * Each event carries traceID, policyHash, proofRef, and timestamp for end-to-end auditing.
 
-*** AI‑Assisted Observability: **AI models assist in identifying anomaly clusters across chains—detecting latency spikes, censorship patterns, or bridge throughput drops. Model output is always advisory and encoded as OBS-ALERT PCD for audit correlation.
+* **AI‑Assisted Observability:** AI models assist in identifying anomaly clusters across chains—detecting latency spikes, censorship patterns, or bridge throughput drops. Model output is always advisory and encoded as OBS-ALERT PCD for audit correlation.
 
-*** Example Monitoring Dashboard (PromQL):**
+* **Example Monitoring Dashboard (PromQL):**
  avg_over_time(bridge_rtt_ms[5m]) by (src_chain, dst_chain)
 rate(policy_denied_total[5m]) / rate(bridge_msgs_total[5m])
 sum(increase(lc_desync_total[1h])) by (domain)
 quantile_over_time(0.99, redeem_success_rate[1h])
 
-*** Replay & Incident Integration: **Bridges integrate with sikka-cli replay mode to reproduce full message pipelines:
+* **Replay & Incident Integration:** Bridges integrate with sikka-cli replay mode to reproduce full message pipelines:
  sikka-cli bridge replay --msg 0xabc... --src 110 --dst 210 --since 2025-10-14T00:00:00Z
 
 This command fetches message logs, associated policy proofs, and reconciliation data for validation across domains. Combined with Prometheus metrics, it allows deterministic revalidation of every cross-chain transaction.
