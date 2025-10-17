@@ -1,10 +1,9 @@
-# Sikka Whitepaper — Full English 1.0
 
 **Objective:**  
 Provide an engineering‑ and cryptography‑first blueprint for an enterprise‑grade public chain purpose‑built for Real‑World Assets (RWA), emphasizing verifiable compliance, commitment/preimage security, composability, and replayable audits.  
 **Issuer:** Dubai Sikka Foundation.
 
-## 0. Abstract
+# 0. Abstract
 
 Sikka encodes regulatory/business requirements into a machine‑readable policy DSL (SPDL) and enforces them via ZK/PCD and precompiles (Policy/ZK/BLS/TEE). A two‑layer consistency model—mempool pre‑screening and in‑execution re‑verification—keeps state transitions deterministic and replayable. Every change includes an evidence pack (proofRef + minimal public signals) for audit/replay.  
 
@@ -568,7 +567,7 @@ AI contributes advisory context to cross-domain messages but never decides state
 * **Constraints:** serial uniqueness across domains, nfc anti-replay, coverage>=0.95
 * **PCD kinds:** ANTI-COUNTERFEIT-PCD, CUSTODY-PCD
 
-# Validation Pipeline (Destination Chain)
+### Validation Pipeline (Destination Chain)
 
 flowchart LR
   A[recv(msg)] --> B[LightClient.verify]
@@ -581,7 +580,7 @@ flowchart LR
 **Failure Semantics:**
 If domain checks fail but LC & Policy pass, channel enters *redemption-only or corrective mode* until a new `proofRef` arrives.
 
-# 10.10 Dev APIs & Examples
+## 10.10 Dev APIs & Examples
 
 Provide developers with SDK primitives for safe bridging, back-pressure, and replay.
 
@@ -645,7 +644,7 @@ contract BridgeTest is Test {
 * If `dst_policy_denyrate` rises, SDK rate-limits sends and prompts re-evaluation of `policyHash` / `publicSignals`.
 
 
-# 10.11 AI Aids: Congestion & Censorship Evidence
+## 10.11 AI Aids: Congestion & Censorship Evidence
 
 AI provides advisory scoring for path selection, congestion anticipation, and censorship suspicion. Outputs are logged as OBS-ALERT PCDs for auditing.
 
@@ -674,7 +673,7 @@ def route_score(feats):
 * On-chain Correlation: bridge contracts accept alerts as evidence only; governance may launch an investigation. No alert can alter state without passing Policy/Proof checks.
 * Human-in-the-loop: security ops review samples, reproduce with `sikka-cli bridge replay`, and file a formal evidence submission if corroborated.
 
-# 10.12 Settlement Consistency & Cashflows
+## 10.12 Settlement Consistency & Cashflows
 
 Destination settlement must conserve cashflows and reflect the same priority waterfall as the source domain, subject to Φ (domain mapping) being equally or more restrictive.
 
@@ -716,7 +715,7 @@ function settle(bytes calldata payload, bytes32 proofRef) external {
 Result: Cashflow semantics remain consistent across chains, auditable via receipts and replay tooling.
 
 
-# 10.13 Observability & SRE
+## 10.13 Observability & SRE
 
 Observability for bridge and settlement layers includes structured telemetry and full replayable traces.
 
