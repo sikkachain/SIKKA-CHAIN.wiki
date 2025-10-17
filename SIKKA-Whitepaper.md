@@ -41,6 +41,7 @@ pcd = attester.sign(kind="VAL", public_signals=public, payload=commit(artifact_h
   .verify(policyBlob, proofBlob, abi.encode(public));
 
 require(ok && reason==0, "POLICY_DENY");
+````
 
 # 1. Design Tenets
 
