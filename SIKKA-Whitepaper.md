@@ -528,13 +528,13 @@ AI contributes advisory context to cross-domain messages but never decides state
 
 ### LRE (Luxury Real Estate)
 
-* **oSignals:** `{ "mu": float, "ci": float, "method": "HEDONIC|DCF|COMPS", "coverage": float }`
-* **oConstraints:** `0<ci<=0.5`, `coverage>=0.9`, `asOf + ttl > now`
-* **oPCD kinds:** VAL-PCD, CUSTODY-PCD (escrow/custodian proofs), INS-PCD (insurance coverage)
+* **Signals:** `{ "mu": float, "ci": float, "method": "HEDONIC|DCF|COMPS", "coverage": float }`
+* **Constraints:** `0<ci<=0.5`, `coverage>=0.9`, `asOf + ttl > now`
+* **PCD kinds:** VAL-PCD, CUSTODY-PCD (escrow/custodian proofs), INS-PCD (insurance coverage)
 
 ### ART (Fine Art)
 
-* **oSignals:** `{ "style_score": float, "period": "Baroque|...", "prov_root": "0x...", "sampling": "macro|micro|xrf" }`
+* **Signals:** `{ "style_score": float, "period": "Baroque|...", "prov_root": "0x...", "sampling": "macro|micro|xrf" }`
 * **Constraints:** `style_score>=0 & style_score<=1`, provenance DAG must include last transfer node
 * **PCD kinds:** PROV-PCD, VAL-PCD, CUSTODY-PCD
 
