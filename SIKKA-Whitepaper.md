@@ -561,7 +561,7 @@ If domain checks fail but LC & Policy pass, channel enters *redemption-only or c
 
 Provide developers with SDK primitives for safe bridging, back-pressure, and replay.
 
-## Source SDK
+### Source SDK
 
 ```typescript
 // types.d.ts
@@ -585,7 +585,7 @@ export async function send(msg: BridgeMsg): Promise<string /* msgId */> {
 }
 ```
 
-## Ack/Retry Pattern
+### Ack/Retry Pattern
 
 ```typescript
 export async function waitSettled(msgId: string, ms = 5000, max = 60) {
@@ -599,7 +599,7 @@ export async function waitSettled(msgId: string, ms = 5000, max = 60) {
 }
 ```
 
-## Foundry Test Skeleton
+### Foundry Test Skeleton
 
 ```solidity
 contract BridgeTest is Test {
@@ -611,12 +611,12 @@ contract BridgeTest is Test {
 }
 ```
 
-## Security Hooks
+### Security Hooks
 
 * SDK enforces nonce monotonicity, timeout windows, and domain allow-lists.
 * Payloads must be idempotent.
 
-## Back-Pressure
+### Back-Pressure
 
 * If `dst_policy_denyrate` rises, SDK rate-limits sends and prompts re-evaluation of `policyHash` / `publicSignals`.
 
