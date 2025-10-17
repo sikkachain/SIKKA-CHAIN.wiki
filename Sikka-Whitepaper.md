@@ -391,7 +391,7 @@ flowchart LR
   C -->|deny| X[Reject + Event]
   D -->|fail| X
 
-**Failure Semantics: **if domain checks fail but LC & Policy pass, channel enters `; only redemption or corrective messages are allowed until a newproofRef` arrives.
+**Failure Semantics:** if domain checks fail but LC & Policy pass, channel enters `; only redemption or corrective messages are allowed until a newproofRef` arrives.
 
 # 10.10 Dev APIs & Examples
 Provide developers with SDK primitives for safe bridging, back-pressure, and replay:
