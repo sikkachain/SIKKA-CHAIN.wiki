@@ -24,12 +24,16 @@ require(ok && reason==0, "POLICY_DENY");
 # 1. Design Tenets
 **Verifiable Compliance.**
 Rules→SPDL→bytecode+circuit; return reasonId→ruleId→message(locale) for explainable denial.
+
 **Minimal Trust Anchors.**
 External institutions act as Attesters producing PCD with staking/cert revocation.
+
 **Modular × Precompiles.**
 ZK/BLS/PCD/TEE/Policy exposed as pure precompiles for determinism & replay.
+
 **Security‑Aligned Incentives.**
 Success‑rebates; evidence‑driven slashing for censorship/bypass; better compliance → lower costs.
+
 **Selective Audit Privacy.**
 Minimal disclosure by default; one‑time authorized audits, fully logged.
 
