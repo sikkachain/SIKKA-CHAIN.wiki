@@ -132,12 +132,15 @@ func VerifyBlock(b Block) error {
 EVM primary; optional WASM for heavy batch verify/TEE IO; boundary is immutable inputs + short outputs; large payloads via commitments.
 
 ## 4.2 Precompiles & Addresses
-library SikkaPrecompile 
-{
+library SikkaPrecompile {
   address constant POLICY = 0x0000000000000000000000000000000000001001;
+
   address constant ZK     = 0x0000000000000000000000000000000000001002;
+
   address constant BLS    = 0x0000000000000000000000000000000000001003;
+
   address constant PCD    = 0x0000000000000000000000000000000000001004;
+
   address constant TEE    = 0x0000000000000000000000000000000000001005;
 }
 interface ISikkaPolicy {
